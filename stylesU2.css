@@ -1,0 +1,208 @@
+/* K Math, Unit 2 (Shapes): the styles for its parts and engines. styles2.css holds the pattern blocks
+   and the crayon tray. */
+
+/* --- A soft light that follows her finger along a line --- */
+.follow-light .light-dot, .line-light { fill: #f7d58f; fill-opacity: 0.75; }
+.line-light { fill: none; stroke: #f5c96a; stroke-opacity: 0.9; stroke-width: 12; stroke-linecap: round; filter: drop-shadow(0 0 6px #f7d58f); }
+.follow-light .light-dot { filter: drop-shadow(0 0 5px #f7d58f); }
+.follow-light.fading, .hunt-light.fading, .rim-light.fading { opacity: 0; transition: opacity 1.2s ease; }
+
+/* --- Sorting mat (5.1b, 5.2b, 5.3b) --- */
+.sort-pile { position: absolute; border-radius: 28px; background: radial-gradient(closest-side, #efe4cf88, #efe4cf00); pointer-events: none; }
+.sort-spot { position: absolute; border-radius: 18px; background: linear-gradient(#f4ecdd, #eadfca);
+  box-shadow: inset 0 0 0 2px #d8cab0, inset 0 2px 10px #5a432d18; }
+.sort-spot::before { content: ''; position: absolute; inset: 7px; border-radius: 13px; border: 1.5px dashed #cdbf9f88; }
+.sort-spot.optional { opacity: 0.38; cursor: pointer; }
+.sort-thing { transform: rotate(var(--tilt, 0deg)); }
+.sort-thing.dragging { transform: rotate(0deg) scale(1.06); }
+.sort-thing.differs, .line-card.differs { filter: drop-shadow(0 0 7px #f0b860) drop-shadow(0 0 3px #f0b860); }
+.line-cards .sort-thing svg .card-line { fill: none; stroke: #2f3d5c; stroke-width: 5; stroke-linecap: round; }
+.line-cards .sort-thing svg { filter: drop-shadow(0 2px 3px #5a432d33); }
+
+/* --- Which one doesn't belong? (5.1c, 5.2c) --- */
+.odd-bed { position: absolute; border-radius: 22px; background: linear-gradient(#f3eadb, #ebdfca); box-shadow: inset 0 0 0 2px #dccfb7; }
+.odd-thing { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation;
+  transition: transform 420ms ease; }
+.odd-thing svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.odd-thing.apart { transform: translateY(var(--apart, 40px)); }
+
+/* --- Straight and curved lines (5.3b) --- */
+.rope-svg { position: absolute; touch-action: none; }
+.rope-svg .felt { fill: #6f8a5f; }
+.rope-svg .yarn { fill: none; stroke: #c4553e; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.rope-svg .yarn-hi { fill: none; stroke: #e98a6f; stroke-width: 4; stroke-dasharray: 3 9; stroke-linecap: round; }
+.rope-svg .yarn-shadow { fill: none; stroke: #2c3a24; stroke-opacity: 0.25; stroke-width: 16; transform: translate(3px, 5px); stroke-linecap: round; }
+.rope-svg.holding .yarn { stroke-width: 17; }
+.line-card { touch-action: none; }
+.line-card .card-line { fill: none; stroke: #2f3d5c; stroke-width: 5; stroke-linecap: round; }
+
+/* --- Shape hunts --- */
+.hunt .room-frame svg { touch-action: none; }
+.hunt-line { fill: none; stroke-width: 7; stroke-linecap: round; opacity: 0; transition: opacity 500ms ease; pointer-events: none; }
+.hunt-marks.shown .hunt-line { opacity: 0.9; }
+.hunt-line.straight { stroke: #3d6fc0; }
+.hunt-line.curved { stroke: #d2473b; }
+.hunt-shape { cursor: pointer; }
+.hunt-hit { fill: #fff; fill-opacity: 0.001; stroke: none; }
+.hunt-outline { fill: none; stroke: #f1c55f; stroke-width: 0; stroke-linejoin: round; transition: stroke-width 300ms ease; pointer-events: none; }
+.hunt-shape.picked .hunt-outline { stroke-width: 7; filter: drop-shadow(0 0 6px #f7d58f); }
+.torn-sheet { position: absolute; pointer-events: none; }
+.torn-sheet svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 3px #5a432d30); }
+.paper-corner { transform-origin: 0 0; z-index: 4; }
+.paper-corner.snug svg { filter: drop-shadow(0 0 6px #f7d58f) drop-shadow(0 0 2px #f7d58f); }
+.paper-corner.tearing { animation: corner-tear 600ms ease; }
+@keyframes corner-tear { from { transform: translate(-10px, -16px) rotate(-8deg); opacity: 0.4; } }
+
+/* --- Number cards: name, relay, row, Go Fish --- */
+.name-cards .num-card.scattered { transform: rotate(var(--tilt, 0deg)); transition: left 520ms ease, top 520ms ease, width 520ms ease, height 520ms ease, transform 320ms ease; }
+.name-cards .num-card.lifted { transform: translateY(-8%) rotate(0deg) scale(1.06); z-index: 3; }
+.name-cards .num-card.lifted .num-front { box-shadow: 0 0 0 3px #f1cd7e, 0 0 18px #f1cd7e99; }
+.name-cards .num-card.aside { pointer-events: none; transform: rotate(0deg); }
+.aside-pile { position: absolute; border-radius: 14px; background: #efe4cf; box-shadow: inset 0 0 0 2px #dccfb7; }
+.relay-basket { position: absolute; pointer-events: none; }
+.relay-basket svg { width: 100%; height: 100%; display: block; }
+.relay .room-frame { position: absolute; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 10px rgba(90, 67, 45, 0.25); }
+.relay .relay-card { transform: rotate(var(--tilt, 0deg)); }
+.relay .relay-card[data-zone^="basket"] { transform: rotate(0deg); }
+.card-slot { position: absolute; border-radius: 8%/5.7%; background: #efe4cf; box-shadow: inset 0 0 0 2px #d8cab0, inset 0 2px 6px #5a432d18;
+  display: grid; place-items: center; }
+.card-slot .slot-number { font: 700 1.6em/1 var(--round); color: #b9a886; opacity: 0; transition: opacity 400ms ease; }
+.card-row.show-numbers .slot-number { opacity: 0.6; }
+.card-row .row-card.face-down { cursor: pointer; }
+.go-fish .fish-card { transition: left 480ms ease, top 480ms ease, width 480ms ease, height 480ms ease, transform 320ms ease; transform: rotate(var(--tilt, 0deg)); }
+.go-fish .fish-card[data-where="her"] { cursor: pointer; }
+.go-fish .fish-card.lifted .num-front { box-shadow: 0 0 0 3px #f1cd7e, 0 0 18px #f1cd7e99; }
+.go-fish .fish-card.dragging { transition: none; z-index: 20 !important; }
+.fish-pond { position: absolute; border-radius: 40px; background: radial-gradient(ellipse at 50% 45%, #cfe0e4, #b4ccd2 70%, #a7c0c7);
+  box-shadow: inset 0 3px 12px #3b5a6630; transition: box-shadow 400ms ease; }
+.fish-pond.fishing { box-shadow: inset 0 3px 12px #3b5a6630, 0 0 0 4px #f1cd7e, 0 0 22px #f1cd7e99; }
+.go-fish .fish-pond ~ .fish-card[data-where="pond"] { cursor: default; }
+.fish-pairs { position: absolute; border-radius: 16px; background: #f1e8d8; box-shadow: inset 0 0 0 2px #dccfb7; transition: box-shadow 400ms ease; }
+.fish-pairs.turn { box-shadow: inset 0 0 0 2px #dccfb7, 0 0 0 3px #e7c77c, 0 0 16px #f1cd7e88; }
+.helper-frame, .name-frame, .relay-frame { pointer-events: none; }
+
+/* --- Coins (5.4a, 7.2a) --- */
+.row-cents { opacity: 0; transition: opacity 500ms ease; }
+.row-cents.shown, .paid-card.shown { opacity: 1; }
+.paid-card { opacity: 0; transition: opacity 500ms ease; }
+.priced-toy { pointer-events: none; transition: left 900ms ease, top 900ms ease, width 900ms ease, height 900ms ease; }
+
+/* --- Paper: lids, drawing, tracing around --- */
+.drawing-paper { position: absolute; background: #fffdf8; border-radius: 4px; box-shadow: 0 2px 4px #5a432d26, 0 14px 26px #5a432d1c; }
+.lid-drawing, .rim-light, .outline-layer { position: absolute; }
+.lid-drawing { touch-action: none; }
+.lids-paper[data-view="lids"] .lid-drawing, .lids-paper[data-view="lids"] .drawing-paper,
+.lids-paper[data-view="lids"] .part-crayons { display: none; }
+.lids-paper[data-view="paper"] .lid-drawing { z-index: 2; }
+.rim-light { pointer-events: none; z-index: 3; }
+.lid { transition: left 420ms ease, top 420ms ease, transform 420ms ease, opacity 420ms ease; }
+.lids-paper[data-view="paper"] .lid { z-index: 3; pointer-events: none; }
+.lids-paper[data-view="paper"] .lid svg > * { pointer-events: visiblePainted; }
+.lid.apart { transform: translate(30%, 40%) rotate(10deg); opacity: 0.8; }
+.part-crayons { position: absolute; display: flex; justify-content: center; z-index: 4; }
+.lid-drawing .pencil, .lid-drawing .crayon-line { stroke-width: 7; }
+.traced-outline { fill: none; stroke: #6c6a72; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.outline-layer { pointer-events: none; z-index: 1; }
+.traced-thing { z-index: 2; }
+
+/* --- Workbook: a key line in a crayon color (page 19) --- */
+.key-color-line { fill: none; stroke-width: 12; stroke-linecap: round; opacity: 0.35; }
+
+/* --- Straws on felt (6.1b, 6.2b, 6.3b, 6.4b) --- */
+.straw-felt { position: absolute; border-radius: 22px; background: radial-gradient(ellipse at 40% 35%, #7d9a6c, #66835a 70%, #5d7951);
+  box-shadow: inset 0 2px 14px #2c3a2440, 0 2px 6px #5a432d30; }
+.straw-felt::after { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: 0.18;
+  background-image: radial-gradient(#fff 0.6px, transparent 0.8px); background-size: 5px 5px; }
+.straw-mat { position: absolute; touch-action: none; overflow: visible; }
+.straw line { stroke-linecap: round; }
+.straw-edge { stroke: #8fa1ad; stroke-width: 12; }
+.straw-body { stroke: #f4f1ea; stroke-width: 9; }
+.straw-stripe { stroke: #7fa3b8; stroke-width: 9; stroke-dasharray: 5 13; stroke-opacity: 0.6; }
+.straw { cursor: grab; transition: transform 300ms ease; }
+.straw.selected .straw-edge { stroke: #e7b95a; stroke-width: 17; }
+.straw.lifted { filter: drop-shadow(0 6px 5px #1f2a1855); }
+.straw-cup { position: absolute; touch-action: none; cursor: grab; }
+.straw-cup svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 4px #5a432d40); }
+.straw-cup.empty { opacity: 0.5; cursor: default; }
+.angle-dot { fill: #3b3a40; }
+.right-mark, .side-tick { fill: none; stroke: #fbf7ee; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.side-light { fill: none; stroke: transparent; stroke-width: 18; stroke-linecap: round; transition: stroke 200ms ease; }
+.side-light.lit { stroke: #f5c96a; stroke-opacity: 0.85; }
+.start-corner { fill: #d2473b; }
+.straws .torn-sheet, .straws .paper-corner { z-index: 4; }
+
+/* --- Pattern block table: papers, the cover, slid-off designs, Check's marks --- */
+.pb-papers { position: absolute; inset: 0; pointer-events: none; }
+.pb-paper { position: absolute; border-radius: 4px; background: #fffdf6; box-shadow: 0 2px 5px #5a432d26, 0 8px 18px #5a432d14; }
+.pb-paper.fold::after { content: ''; position: absolute; left: 50%; top: 2%; bottom: 2%; border-left: 3px solid #3f5f8a; transform: translateX(-1.5px); opacity: 0.8; }
+.pb-block.locked { pointer-events: none; }
+.pb-block.locked svg path { pointer-events: none; cursor: default; }
+.pb-block .shine { pointer-events: none; }
+.pb-block.missing svg { filter: drop-shadow(0 0 6px #f1c062) drop-shadow(0 0 3px #f1c062); }
+.pb-block.extra svg { opacity: 0.55; }
+.pb-cover { position: absolute; z-index: 4; border-radius: 6px; background: linear-gradient(160deg, #fbf6ea, #efe5d0);
+  box-shadow: 0 3px 8px #5a432d33, 0 14px 26px #5a432d1f; transition: transform 380ms ease, opacity 380ms ease; pointer-events: none; }
+.pb-cover.lifted { transform: translateY(-70%) rotate(-5deg); opacity: 0; }
+.pb-slid-row { position: absolute; inset: 0; pointer-events: none; }
+.pb-slid { position: absolute; pointer-events: auto; border-radius: 10px; cursor: pointer; touch-action: manipulation; }
+.pb-slid.chosen { background: #f6e7c4aa; box-shadow: 0 0 0 2px #e2b54a; }
+.pb-slid svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.pb-slid path { transition: filter 200ms ease, opacity 200ms ease; }
+.pb-slid path.lit { filter: drop-shadow(0 0 5px #f5c96a) brightness(1.12); }
+.pb-gap { fill: #c98a3a; opacity: 0.5; }
+.pb-guide .traced-outline, .pb-sheet .traced-outline { fill: none; stroke: #5f5850; stroke-width: 3; stroke-linejoin: round; }
+.page-tray { position: relative; height: 92px; flex: none; margin: 4px auto 0; width: min(100%, 560px); }
+.frame-card.full-frame .ten-frame { pointer-events: none; }
+
+/* --- Paper that folds, cuts and unfolds (8.1b, 8.1c) --- */
+.cut-table { position: absolute; perspective: 1600px; touch-action: none; }
+.cut-table svg { touch-action: none; }
+.cut-half { position: absolute; top: 0; bottom: 0; width: 50%; transition: transform 700ms ease-in-out; transform-style: preserve-3d; }
+.cut-half.left { left: 0; }
+.cut-half.right { left: 50%; transform-origin: left center; backface-visibility: hidden; }
+.cut-half svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.paper-cut[data-state="folded"] .cut-half.right { transform: rotateY(-180deg); }
+.paper-cut[data-state="folded"] .cut-half.left { filter: drop-shadow(3px 4px 0 #e9e0cd) drop-shadow(0 6px 10px #5a432d30); }
+.paper-face { fill: #fffdf6; }
+.cut-half .paper-face { filter: drop-shadow(0 2px 3px #5a432d30); }
+.paper-cut:not(.has-shape) .cut-half .paper-face { stroke: #e4d9c4; stroke-width: 2; }
+.crease { stroke: transparent; stroke-width: 2; }
+.paper-cut.has-shape .crease, .paper-cut.crease-shown .crease { stroke: #cdbfa5; stroke-dasharray: 10 8; }
+.cut-line { fill: none; stroke: #6e675e; stroke-width: 4; stroke-linecap: round; }
+.fold-mark { fill: none; stroke: #3f5f8a; stroke-width: 7; stroke-linecap: round; opacity: 0.85; }
+.her-cut { fill: none; stroke: #6e675e; stroke-width: 5; stroke-dasharray: 12 9; stroke-linecap: round; }
+.tint { fill: #d0533f; fill-opacity: 0.28; fill-rule: evenodd; }
+.cut-scrap { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; pointer-events: none; opacity: 0; }
+.cut-scrap svg { width: 100%; height: 100%; display: block; }
+.cut-scrap path { fill: #fffdf6; fill-rule: evenodd; stroke: #e4d9c4; stroke-width: 2; }
+.cut-scrap.falling { animation: scrap-fall 1100ms ease-in forwards; }
+@keyframes scrap-fall { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(-30%, 45%) rotate(-18deg); } }
+.cut-half.left.fold-glow { animation: fold-glow 1400ms ease; }
+@keyframes fold-glow { 0%, 100% { box-shadow: none; } 30% { box-shadow: 8px 0 14px -4px #f1c062; } }
+
+/* --- The mirror (8.3b) --- */
+.mirror-art { position: absolute; overflow: visible; touch-action: none; }
+.body-part { cursor: pointer; }
+.body-part > * { transition: filter 250ms ease; }
+.body-part.lit > * { filter: drop-shadow(0 0 6px #f5c96a) drop-shadow(0 0 3px #f5c96a) brightness(1.06); }
+.mirror-pencil { cursor: grab; touch-action: none; filter: drop-shadow(0 3px 3px #3b2a1a40); }
+
+/* --- The Left and Right sign (8.4b) --- */
+.sign-sheet { position: absolute; overflow: visible; touch-action: none; }
+.sign-paper { fill: #fffdf6; stroke: #e4d9c4; stroke-width: 3; filter: drop-shadow(0 3px 6px #5a432d26); }
+.sign-hands { transition: opacity 600ms ease, transform 600ms ease; }
+.sign-hands.lifted { opacity: 0; transform: translateY(-26px); pointer-events: none; }
+.sign-hand { cursor: pointer; }
+.hand-ell, .hand-glow { fill: none; stroke: none; pointer-events: none; transition: fill 300ms ease; }
+.sign-hand.left.lit .hand-ell { fill: #f5c96a; fill-opacity: 0.75; }
+.sign-hand.right.lit .hand-glow { fill: #f5c96a; fill-opacity: 0.3; }
+.sign-word { font-family: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive; font-size: 64px; fill: #3f3529; }
+.sign-writing.writing { animation: sign-write 1600ms ease-out; }
+@keyframes sign-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.sign-key-fill.left { fill: #f0c531; fill-opacity: 0.22; }
+.sign-key-fill.right { fill: #d2473b; fill-opacity: 0.2; }
+.lr-sign .part-crayons { position: absolute; flex-wrap: nowrap; }
+.lr-sign .part-crayons .crayon { flex: 0 1 30px; min-width: 18px; }
+.direction-card .card-icon svg[viewBox="0 0 800 520"] { width: clamp(150px, 30vmin, 260px); }
+.fold-lines path { fill: none; stroke: #3f5f8a; stroke-width: 3; stroke-dasharray: 12 9; opacity: 0.75; }
+.mirror-mark { fill: none; stroke: #8d877f; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: 0.32; }

@@ -1,0 +1,97 @@
+/* Unit 3 (Directions and Patterns): the round note in the panel, the walker, touch rounds, the back-to-back
+   screen, the ordinal line, shape clues, the pattern strip and the coin peek. */
+
+/* The current round, for the adult to read (a touch direction, the way to a secret object). */
+.round-note { margin: 0; padding: 7px 11px; border-radius: 10px; background: #f3ecdd; color: #4f3e2c; font: 600 0.92rem/1.35 var(--ui, system-ui); }
+.round-note[hidden] { display: none; }
+@media (max-width: 480px), (max-height: 480px) {
+  .round-note { padding: 4px 8px; border-radius: 8px; font-size: 0.8rem; line-height: 1.22; }
+}
+
+/* Direction card pictures wider than the usual square. */
+.direction-card .card-icon svg[viewBox="0 0 200 64"] { width: clamp(150px, 30vmin, 250px); }
+.direction-card .card-icon svg[viewBox="0 0 340 210"] { width: clamp(150px, 30vmin, 250px); }
+
+/* --- The walker --- */
+.walk-board { position: absolute; display: block; overflow: visible; }
+.walk-figure, .walk-turn { transform-box: view-box; }
+.walk-turn { transform-origin: 0 0; }
+.walk-thing { cursor: pointer; transition: transform 420ms ease; transform-box: fill-box; transform-origin: center; }
+.walk-thing.glow { filter: drop-shadow(0 0 6px #f1c062) drop-shadow(0 0 3px #f1c062); }
+.walk-thing.lifted { transform: translateY(-14px) scale(1.08); filter: drop-shadow(0 12px 6px #3b2a1a40); }
+.walk-route .route-line { fill: none; stroke: #5b5a60; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 0; opacity: 0.85; }
+.walk-route .route-head { fill: #5b5a60; opacity: 0.85; }
+.walk-row { gap: 10px; }
+.walk-tile { min-width: 64px; min-height: 64px; padding: 6px; }
+.walk-tile svg { width: 48px; height: 48px; display: block; }
+.walk-figure { pointer-events: none; }
+
+/* --- Touch rounds --- */
+.touch-target { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; touch-action: manipulation; }
+.touch-target > svg, .touch-target > .card, .touch-target > * { width: 100%; height: 100%; display: block; }
+.touch-target svg { overflow: visible; filter: drop-shadow(0 2px 2px #3b2a1a40); }
+.touch-target.glow { animation: touch-glow 1.3s ease-out; }
+@keyframes touch-glow { 0% { box-shadow: 0 0 0 0 #f1c062cc; } 30% { box-shadow: 0 0 18px 6px #f1c062cc; } 100% { box-shadow: 0 0 0 0 #f1c06200; } }
+.touch-hands { position: absolute; display: flex; justify-content: center; gap: 6%; pointer-events: none; }
+.touch-hand { height: var(--hand-h, 200px); aspect-ratio: 300 / 370; transition: filter 400ms ease, transform 400ms ease; }
+.touch-hand svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.touch-hand.lit { filter: drop-shadow(0 0 10px #f1c062) drop-shadow(0 0 4px #f1c062); transform: translateY(-4px); }
+.touch-hands.draggable .touch-hand { pointer-events: auto; touch-action: none; cursor: grab; }
+.touch-hand.dragging { transition: filter 400ms ease; position: relative; z-index: 5; cursor: grabbing; }
+.touch-hand.resting { position: relative; z-index: 5; }
+.touch-numbers .touch-target .card { position: static; transform: none; }
+
+/* --- 9.4a: the card row before the touch rounds --- */
+.stage-holder { position: absolute; inset: 0; }
+
+/* --- 9.3c: the folding screen between the two papers --- */
+.bb-screen { position: absolute; z-index: 3; pointer-events: none; transform-origin: 50% 100%; transition: transform 700ms ease, opacity 700ms ease; filter: drop-shadow(0 6px 8px #3b2a1a40); }
+.bb-screen svg { width: 100%; height: 100%; display: block; }
+.bb-screen.folded { transform: scaleY(0.06); opacity: 0.6; }
+.bb-screen.partition { opacity: 0.96; }
+.bb-screen.partition.folded { transform: scale(0.2, 0.2); opacity: 0.5; }
+.pb-paper.adult { background: #fbf7ec; }
+
+/* --- The ordinal line --- */
+.ord-slide { position: absolute; pointer-events: none; }
+.ord-slide svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ord-floor { position: absolute; pointer-events: none; border-top: 3px solid #d9cdb8; }
+.ord-animal { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; transition: left 900ms ease, top 900ms ease, filter 400ms ease; transform-origin: 50% 90%; }
+.ord-animal svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ord-animal.lit { filter: drop-shadow(0 0 10px #f1c062) drop-shadow(0 0 4px #f1c062); }
+.ord-animal.sliding { z-index: 3; }
+
+/* --- 10.1a: shapes on paper --- */
+.clue-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.clue-line { fill: none; stroke: #5b5a60; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.clue-shape { cursor: pointer; }
+.clue-shape.glow .clue-line { stroke: #b9822a; filter: drop-shadow(0 0 5px #f1c062); }
+
+/* --- The pattern strip --- */
+.strip-line { position: absolute; border-radius: 2px; background: #d9cdb8; pointer-events: none; }
+.pattern-strip .pb-block.glow svg { filter: drop-shadow(0 0 7px #f1c062) drop-shadow(0 0 3px #f1c062); }
+.pattern-strip .pb-block.suggest svg { animation: strip-suggest 1.2s ease-in-out 2; }
+@keyframes strip-suggest { 50% { filter: drop-shadow(0 0 9px #f1c062); } }
+.pattern-strip.arming .pb-block svg path { cursor: pointer; }
+.strip-card { position: absolute; z-index: 4; padding: 0; border: 0; border-radius: 4px; cursor: pointer; background: #fffdf6;
+  background-image: linear-gradient(#d98f8f99, #d98f8f99), repeating-linear-gradient(180deg, transparent 0 15px, #9fb6cf66 15px 16px);
+  background-size: 100% 2px, 100% 100%; background-position: 0 18%, 0 26%; background-repeat: no-repeat, no-repeat;
+  box-shadow: 0 2px 5px #5a432d33, 0 8px 18px #5a432d1f; transition: transform 480ms ease, opacity 480ms ease; animation: card-slide 420ms ease-out; }
+.strip-card[hidden] { display: none; }
+.strip-card.lifted { transform: translateY(-60%) rotate(-6deg); opacity: 0; }
+@keyframes card-slide { from { transform: translate(40%, -30%) rotate(8deg); opacity: 0; } }
+
+/* --- 10.4a: coins under a paper cover --- */
+.coin-holder .piece, .coin-holder > * { position: absolute; }
+.coin-peek .paper-cover[hidden] { display: none; }
+
+/* --- Workbook pages --- */
+.page-snail { cursor: grab; touch-action: none; }
+.page-snail.dragging { cursor: grabbing; }
+.page-snail .snail-turn { transition: transform 300ms ease; }
+.answer-key .key-route { stroke-dasharray: 14 10; }
+.answer-key .key-picture { opacity: 0.35; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ord-animal, .walk-thing, .bb-screen, .strip-card, .touch-hand { transition: none; }
+}

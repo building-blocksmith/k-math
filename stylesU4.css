@@ -1,0 +1,176 @@
+/* K Math, Unit 4 (Comparing Numbers to 10): sizes and lengths, tallies, the double ten-frame, the card table. */
+
+/* --- Comparing heights and lengths (compare.js) --- */
+.size-thing, .len-thing, .len-card, .room-thing { cursor: grab; }
+.drawn .dragging { cursor: grabbing; }
+.gap-glow { fill: #f7d58f; opacity: 0.45; animation: u4-glow 1.6s ease-out forwards; }
+.level-line, .step-line { fill: none; stroke: #8a7b64; stroke-width: 3; stroke-dasharray: 10 8; stroke-linecap: round; opacity: 0.75; }
+.step-line { stroke: #9fb48c; stroke-width: 4; }
+.level-line.dashed { stroke: #5f86a8; stroke-width: 3.5; }
+.edge-line { stroke: #8a6a48; stroke-width: 3; stroke-dasharray: 12 9; opacity: 0.7; }
+.level-edge { stroke: #7f9a6c; stroke-width: 3.5; stroke-dasharray: 9 7; opacity: 0.8; fill: none; }
+.overhang-glow { fill: #f7d58f; opacity: 0.55; }
+.len-thing.taped { cursor: default; }
+.len-thing .tape { transition: opacity 500ms ease; }
+.len-thing .tape.peeled { opacity: 0; }
+.sliding .len-thing > g, .sliding .len-card { transition: transform 650ms ease; }
+.card-tray-bed { fill: #8a5e40; opacity: 0.85; }
+.finger-span .span-handle { fill: transparent; stroke: #e7c77c; stroke-width: 3; stroke-dasharray: 5 5; cursor: grab; }
+.finger-span .span-body { cursor: grab; }
+.wrist-mark { stroke: #8a6a48; stroke-width: 4; stroke-dasharray: 8 6; }
+.cut-piece { transition: transform 800ms ease-in, opacity 800ms ease-in; transform-box: fill-box; }
+.cut-piece.falling { transform: translate(40px, 160px) rotate(18deg); opacity: 0; }
+.drawn-hand { pointer-events: none; }
+.pour-stream { stroke: #7cb7dd; stroke-width: 9; stroke-linecap: round; }
+.tea-glass { cursor: grab; }
+.tea-glass.tipping { filter: drop-shadow(0 0 8px #9fcde3); }
+@keyframes u4-glow { 0% { opacity: 0.7; } 100% { opacity: 0.3; } }
+
+/* --- Match My Mat with maple blocks (11.2a) --- */
+.mm-sheet { position: absolute; border-radius: 6px; background: #fffdf6; box-shadow: 0 2px 4px #5a432d22, 0 10px 20px #5a432d18; }
+.mm-tray { position: absolute; border-radius: 14px; background: linear-gradient(#e6cfa7, #d4b585); box-shadow: inset 0 2px 6px #5a432d30; }
+.maple-mats .block.given { position: absolute; pointer-events: none; }
+
+/* --- Tallies (tallies.js) --- */
+.tally, .tally-print, .tally-straw-line { fill: none; stroke: #3f3529; stroke-width: 6; stroke-linecap: round; }
+.tally-faint, .tally-key { fill: none; stroke: #7f9a6c; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 10 8; opacity: 0.6; }
+.tally-dashed { fill: none; stroke: #7d746a; stroke-width: 3; stroke-dasharray: 9 7; stroke-linecap: round; }
+.tally-ink .pencil { stroke-width: 6; }
+.tally-sheet { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 2; filter: drop-shadow(0 2px 3px #5a432d33); }
+.tally-sheet.turn { stroke: #e7c77c; stroke-width: 5; }
+.tally-straw { cursor: grab; }
+.tally-straw.off { cursor: default; pointer-events: none; opacity: 0.85; }
+.key-example { opacity: 0.32; pointer-events: none; }
+
+/* --- The double ten-frame (doubleframe.js) --- */
+.double-frame { position: absolute; inset: 0; pointer-events: none; }
+.double-frame .df-frame { pointer-events: auto; cursor: pointer; transition: box-shadow 400ms ease; }
+.double-frame .df-frame.turn { box-shadow: 0 0 0 4px #f1cd7e, 0 0 20px #f1cd7e99; }
+.double-frame .df-picture { position: absolute; display: grid; place-items: center; }
+.double-frame .df-picture svg { width: 100%; height: 100%; display: block; }
+.block.ghost { opacity: 0.28; filter: grayscale(0.4); }
+.df-number { pointer-events: none; }
+.page-helper { position: relative; flex: none; margin: 0 auto; width: 100%; }
+.page-helper .double-frame .df-frame { position: absolute; }
+.double-frame .ten-frame { position: absolute; }
+
+/* --- The card table (cardtable.js) --- */
+.card-table .ct-card { position: absolute; transition: left 460ms ease, top 460ms ease, width 460ms ease, height 460ms ease; touch-action: none; }
+.card-table .ct-card.dragging { transition: none; z-index: 40 !important; }
+.card-table .ct-card.playable .num-front { box-shadow: 0 0 0 3px #f1cd7e, 0 0 18px #f1cd7e99; }
+.card-table .ct-card.lifted .num-front { box-shadow: 0 0 0 3px #e7c77c; }
+.ct-mat { position: absolute; border-radius: 14px; background: #efe4cf; box-shadow: inset 0 0 0 2px #dccfb7; transition: box-shadow 400ms ease; }
+.ct-mat.turn { box-shadow: inset 0 0 0 2px #dccfb7, 0 0 0 4px #e7c77c, 0 0 18px #f1cd7e88; }
+.pass-icon { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.35em; border-radius: 50%; border: 3px solid currentColor; opacity: 0.7; vertical-align: -0.15em; }
+.lifted-off { transform: translateY(-120%); opacity: 0; transition: transform 700ms ease, opacity 700ms ease; }
+
+/* Index cards with a 1 or 2, face down in a pile (race-card) */
+.race-card { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; perspective: 700px; transition: left 460ms ease, top 460ms ease; }
+.race-card > span { position: absolute; inset: 0; border-radius: 6px; backface-visibility: hidden; transition: transform 420ms ease; }
+.race-card .rc-front { transform: rotateY(180deg); }
+.race-card .rc-back { background: repeating-linear-gradient(45deg, #b9c9b0 0 6px, #a9bba0 6px 12px); box-shadow: 0 2px 4px #5a432d33, inset 0 0 0 4px #fffdf6; }
+.race-card.face-up .rc-front { transform: rotateY(0deg); }
+.race-card.face-up .rc-back { transform: rotateY(-180deg); }
+.race-card svg { width: 100%; height: 100%; display: block; }
+.race-mat { position: absolute; border-radius: 10px; background: #e9dcc4; box-shadow: inset 0 0 0 2px #d6c7ab; transition: box-shadow 400ms ease; }
+.race-mat.turn { box-shadow: inset 0 0 0 2px #d6c7ab, 0 0 0 4px #e7c77c, 0 0 18px #f1cd7e88; }
+.ic-face { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 1.5; }
+.ic-rule { stroke: #e7a3a3; stroke-width: 1.5; }
+.ic-ink { fill: none; stroke: #3f3529; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.ic-print path { fill: none; stroke: #3f3529; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Flip and answer (14.2c, 14.4c) */
+.fa-bed { position: absolute; border-radius: 12px; background: #efe4cf; box-shadow: inset 0 0 0 2px #dccfb7; }
+.fa-card { position: absolute; transition: left 460ms ease, top 460ms ease, width 460ms ease, height 460ms ease; cursor: pointer; }
+.fa-frame { pointer-events: none; }
+
+/* --- Week 12 --- */
+/* 12.1a: five blocks in a line; a hand comes down over the right-most ones and lifts when she taps it. */
+.hand-cover .line-block { position: absolute; }
+.covering-hand { position: absolute; z-index: 3; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation;
+  opacity: 0; pointer-events: none; transform: translateY(-40%); transition: opacity 420ms ease, transform 520ms ease, left 500ms ease, width 500ms ease; }
+.covering-hand svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hand-cover.covered .covering-hand { opacity: 1; pointer-events: auto; transform: none; }
+.hand-cover.covered.lifted .covering-hand { opacity: 0.18; transform: translate(20%, -55%) rotate(12deg); pointer-events: none; }
+
+/* 12.1b: crayons in two open hands */
+.crayon-hands .hand-crayon { cursor: grab; }
+.crayon-hands .hand-crayon.dragging { transition: none; }
+
+/* 12.2b: the penny and the score sheet */
+.score-penny { position: absolute; z-index: 3; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; touch-action: manipulation;
+  filter: drop-shadow(0 4px 6px #5a432d40); }
+.score-penny .penny-face, .score-penny .penny-face svg { display: block; width: 100%; height: 100%; }
+.score-penny.spinning .penny-face { animation: penny-spin 800ms ease-in-out; }
+@keyframes penny-spin { 0% { transform: rotateY(0) translateY(0); } 50% { transform: rotateY(900deg) translateY(-30%); } 100% { transform: rotateY(1800deg) translateY(0); } }
+.score-col { fill: transparent; stroke: transparent; stroke-width: 5; transition: stroke 400ms ease; }
+.score-col.turn { fill: #f8edd2; stroke: #e7c77c; }
+
+/* 12.3b, 12.3c: two piles above the double ten-frame */
+.heaps .heap { position: absolute; cursor: pointer; touch-action: manipulation; border-radius: 18px; }
+.compare-heaps .heap { background: radial-gradient(closest-side, #e9dcc4, #e9dcc400); }
+.story-heaps .heap { cursor: default; }
+.heaps .heap .story-pile { width: 100%; height: 100%; display: block; }
+.answer-ring { border-radius: 14px; }
+
+/* 12.4b: two groups of blocks, a spot for a card under each, the double ten-frame and the cards 0 to 10 */
+.greater-less .block-group { position: absolute; pointer-events: none; }
+.greater-less .greater-spot { position: absolute; }
+
+/* Count with me and Count back on the card row (cards.js) */
+.card-row .row-card.lit { filter: drop-shadow(0 0 7px #f7d58f) drop-shadow(0 0 3px #f7d58f) brightness(1.05); }
+
+/* --- Ordering slots (slots.js) --- */
+.order-slots .card-slot { container-type: inline-size; }
+.order-slots .card-slot .slot-number { font-size: 50cqw; }
+.order-slots.show-numbers .slot-number { opacity: 0.6; }
+.order-slots .printed-card { pointer-events: none; opacity: 0.92; }
+.order-slots .row-spot { background: #f1e8d6; }
+.order-slots .order-bed, .order-slots .order-tray { position: absolute; border-radius: 16px; background: #efe4cf; box-shadow: inset 0 0 0 2px #dccfb7; }
+.order-slots .order-tray { background: #e9dcc4; }
+.order-slots .order-picture { position: absolute; display: grid; place-items: end center; pointer-events: none; }
+.order-slots .order-picture svg { width: 100%; height: 100%; display: block; }
+.order-slots .piece { transition: left 380ms ease, top 380ms ease; }
+.order-slots .piece.dragging { transition: none; z-index: 30 !important; }
+.order-slots .card-blocks { position: absolute; left: 0; top: 104%; width: 100%; display: flex; flex-wrap: wrap; gap: 1px; pointer-events: none; }
+.order-slots .card-blocks .block { position: relative; width: var(--b); height: var(--b); }
+.order-slots .picture-card .num-front { padding: 4%; }
+.order-slots .picture-card .num-front svg { width: 100%; height: 100%; display: block; }
+.order-slots .later { opacity: 0; pointer-events: none; transition: opacity 500ms ease; }
+.order-slots .order-picture, .order-slots .pic-spot { transition: opacity 500ms ease; }
+.age-markers { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.age-marker { stroke: #b08a4a; stroke-width: 2.5; stroke-dasharray: 6 6; fill: none; opacity: 0.7; }
+.age-dot { fill: #e7c77c; }
+
+/* --- Week 14 --- */
+.toy-basket .toy-basket-art, .count-back-cents .cents-dish { position: absolute; pointer-events: none; }
+.toy-basket .toy-basket-art svg, .count-back-cents .cents-dish svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.toy-basket .toy-piece { transition: left 380ms ease, top 380ms ease; }
+.toy-basket .toy-piece.dragging, .count-back-cents .coin.dragging { transition: none; z-index: 30 !important; }
+.count-back-cents .coin { transition: left 380ms ease, top 380ms ease; }
+.reveal-num.cents-left { border-radius: 999px; }
+.write-cards .make-card { cursor: crosshair; }
+.ic-hint { font: 700 16px ui-rounded, system-ui, sans-serif; fill: #b9a886; }
+.race-frames .df-frame { cursor: pointer; }
+.reveal-num.old-number { opacity: 0.7; }
+.shape-sample { fill: none; stroke: #8fa77e; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 0; }
+.shape-model { fill: none; stroke: #c9bba0; stroke-width: 4; stroke-dasharray: 8 7; }
+.shape-side { stroke: #e7b84f; stroke-width: 7; stroke-linecap: round; opacity: 0.85; }
+.shape-corner { fill: #fff3d2; stroke: #d99a3a; stroke-width: 3; }
+.shape-count { font: 700 34px ui-rounded, system-ui, sans-serif; fill: #8a7a5c; }
+.straw-mat { fill: #efe4cf; stroke: #dccfb7; stroke-width: 2; transition: stroke 400ms ease; }
+.straw-mat.turn { stroke: #e7c77c; stroke-width: 6; }
+.straw-aside { fill: #e9dcc4; stroke: #d6c7ab; stroke-width: 2; stroke-dasharray: 8 6; }
+.tally-straw { cursor: grab; }
+.tally-straw.off { pointer-events: none; opacity: 0.85; }
+
+/* 11.1a: cards glide to their spots on Check; a touched card keeps a soft mark */
+.card-row.sliding .row-card { transition: left 600ms ease, top 600ms ease; }
+.touch-target.touched .num-front { box-shadow: 0 0 0 4px #a9bc95, 0 2px 5px #5a432d33; background: linear-gradient(160deg, #f6f8ee, #e4ebd6); }
+
+/* 14.1a (and 15.2a): toys in a line on the mat */
+.toy-line-shelf { position: absolute; border-radius: 8px; background: linear-gradient(#e6cfa8, #c9a676); box-shadow: 0 2px 4px #5a432d33; }
+.line-toy { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; transition: left 700ms ease, filter 400ms ease; }
+.line-toy svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.line-toy.lit { filter: drop-shadow(0 0 10px #f1c062) drop-shadow(0 0 4px #f1c062); }
+.toy-places .toy-place { color: #3f352988; background: #fffdf8aa; box-shadow: inset 0 0 0 1px #d6c9b0; }

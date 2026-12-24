@@ -1,0 +1,89 @@
+/* K Math, Unit 7 (Measurement), and the drawn scenes (drawn.js) that Units 7 and 10 share. */
+
+/* --- Drawn scenes: one SVG that scales to fit --- */
+.drawn-svg { position: absolute; display: block; overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none; }
+.drawn-svg text { user-select: none; -webkit-user-select: none; pointer-events: none; }
+.drawn .movable-node { cursor: grab; }
+.drawn .movable-node.dragging { cursor: grabbing; }
+.drawn .lit, .drawn .now { filter: var(--glow); }
+.drawn-bottom { position: absolute; left: 0; right: 0; }
+.drawn-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 auto; padding: 6px 10px; max-width: 96%; width: fit-content;
+  height: auto; border-radius: 14px; background: linear-gradient(#8a5e40, #5c3b27); --card: 60px; }
+.drawn-tray .tray-card { width: calc(var(--card) * 0.76); height: var(--card); }
+@media (max-width: 700px), (max-height: 500px) { .drawn-tray { --card: 50px; gap: 5px; padding: 5px 8px; } }
+
+/* Index cards she writes on */
+.wcard-face { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 1.5; filter: drop-shadow(0 2px 3px #5a432d33); }
+.wcard.focus .wcard-face { stroke: #9fb48c; stroke-width: 3; }
+.wcard-lines .line-solid { stroke: #b9ab92; stroke-width: 1.6; }
+.wcard-lines .line-dashed { stroke: #c9bda8; stroke-width: 1.4; stroke-dasharray: 6 5; }
+.wcard-word text { font: 600 11px var(--ui); fill: #8a7f6c; }
+.wcard .written path { fill: none; stroke: #3f3529; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.wcard .wcard-ink .pencil { stroke-width: 6; }
+.wcard .card-face { fill: #fffdf6; stroke: #a99a80; stroke-width: 2; }
+.wcard .card-numeral { font: 700 44px var(--round); fill: #3f3529; text-anchor: middle; }
+
+/* Sticky notes */
+.sticky { cursor: pointer; transition: transform 420ms ease, opacity 420ms ease; transform-box: fill-box; transform-origin: 100% 0; }
+.sticky.peeled { transform: translate(40%, -30%) rotate(14deg); opacity: 0.55; pointer-events: none; }
+
+/* --- Measuring --- */
+.order-slot { fill: #fffdf8; fill-opacity: 0.6; stroke: #c9bba2; stroke-width: 2; stroke-dasharray: 8 7; }
+.start-line { stroke: #8a7b64; stroke-width: 3; stroke-linecap: round; }
+.order-ghost { opacity: 0.28; pointer-events: none; }
+.m-line-mark { stroke: #8a7b64; stroke-width: 2.4; stroke-dasharray: 9 7; stroke-linecap: round; fill: none; }
+.m-line-mark.solid { stroke: #6f675c; stroke-dasharray: none; stroke-width: 3; }
+.m-faint { opacity: 0.3; pointer-events: none; }
+.m-unit { transition: transform 300ms ease; }
+.m-unit.dragging { transition: none; }
+.m-dish { cursor: grab; }
+.m-dish.empty { cursor: default; }
+.other-clip { pointer-events: none; }
+.thing { transition: transform 360ms ease; }
+.thing.dragging { transition: none; }
+.wcard { transition: transform 360ms ease; }
+.chart-title { font: 600 26px var(--read, Georgia, serif); fill: #3f3529; }
+.chart-word { font: 600 17px var(--ui); fill: #3f3529; }
+.chart-cell .written path { fill: none; stroke: #3f3529; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.tape-number { font: 700 18px var(--round); fill: #6b5a3a; }
+.height-marker { transition: transform 900ms ease; }
+.jumper { transition: transform 380ms ease-in-out; }
+
+/* The ruler walk */
+.foot-ruler { cursor: pointer; transition: transform 420ms ease; }
+.foot-ruler.bump { animation: ruler-bump 420ms ease; }
+@keyframes ruler-bump { 30% { translate: 6px 0; } 60% { translate: -2px 0; } }
+.ruler-finger { opacity: 0; transition: opacity 260ms ease; pointer-events: none; }
+.ruler-place { fill: #fff3c8; fill-opacity: 0; stroke: none; }
+.ruler-place.lit { fill-opacity: 0.85; }
+.ruler-faint-place { fill: #d2ae72; fill-opacity: 0.22; stroke: #a07b45; stroke-width: 2; stroke-dasharray: 6 5; }
+.ruler-tick { stroke: #4f3e2c; stroke-width: 3; stroke-linecap: round; }
+
+/* Weighing hands */
+.hand-sink { transition: transform 700ms cubic-bezier(.3, .7, .3, 1); }
+.weigh-thing { transition: transform 360ms ease; }
+.wobble { animation: wobble 520ms ease; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes wobble { 25% { rotate: -4deg; } 50% { rotate: 3deg; } 75% { rotate: -2deg; } }
+
+/* Water */
+.water-level { transition: height 600ms ease, y 600ms ease; }
+.pour-stream { transition: opacity 200ms ease; }
+.puddle { transition: opacity 400ms ease, rx 400ms ease; }
+.cup-mark { transition: opacity 300ms ease; }
+
+/* Squares on workbook pages */
+.square-tray { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; align-content: center; margin: 4px auto 0; padding: 7px 12px;
+  min-height: calc(var(--sq, 30px) + 14px); width: fit-content; max-width: 94%; min-width: 120px; border-radius: 12px;
+  background: linear-gradient(#caa06e, #b98c5a); cursor: grab; touch-action: none; }
+.square-tray i { display: block; width: var(--sq, 30px); height: var(--sq, 30px); border-radius: 4px; background: #e8892f; box-shadow: inset 0 -3px 0 #b9661d, inset 0 3px 0 #f4b46e; }
+.page-units .m-unit { cursor: grab; }
+.page-units .m-unit.resting { opacity: 0.4; pointer-events: none; }
+@media (max-width: 700px), (max-height: 560px) {
+  .square-tray { flex-wrap: nowrap; gap: 0; padding: 5px 10px; }
+  .square-tray i + i { margin-left: calc(var(--sq, 30px) * -0.42); }
+}
+@media (max-width: 440px) {
+  .drawn-tray { --card: 40px; gap: 2px; padding: 3px 5px; max-width: 100%; width: 276px; }
+  .drawn-tray .tray-card { flex: 0 0 auto; width: 36px; padding: 0; min-width: 0; }
+  .drawn-tray .tray-card b { font-size: 17px; }
+}

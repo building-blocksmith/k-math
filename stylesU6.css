@@ -1,0 +1,141 @@
+/* K Math, Unit 6 (Numbers to 20). Each section belongs to one part of the unit's build. */
+
+/* --- Teens: the double ten-frame parts, overlapping cards, her teen cards (teens.js) --- */
+.teen-mat .double-frame .df-frame { position: absolute; }
+.teen-spot { position: absolute; border: 2px dashed #cdbd9f; border-radius: 8px; background: #fbf6ec55; pointer-events: none; }
+.teen-mat .num-card.teen-digit { z-index: 2; }
+.teen-mat .num-card.riding, .ten-card-drawer .num-card.riding, .teen-show .riding { z-index: 4; box-shadow: -2px 2px 5px #5a432d40; border-radius: 8%/5.7%; }
+.big-card { z-index: 1; }
+.big-card svg, .teen-tally svg, .teen-card svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.big-card .bc-face { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 1.5; }
+.big-card { filter: drop-shadow(0 2px 3px #5a432d33); }
+.big-card .bc-tape { fill: #efe3c4; fill-opacity: 0.78; stroke: #d9c9a2; stroke-width: 1; }
+.big-card .written path, .teen-face .tc-pen path, .teen-write-card .written-number path { fill: none; stroke: #3f3529; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.teen-tally { filter: drop-shadow(0 2px 3px #5a432d33); }
+.teen-tally .tt-marks path { fill: none; stroke: #3f3529; stroke-width: 5.5; stroke-linecap: round; }
+.teen-tally .tt-ink .pencil, .tally-pad .tt-ink .pencil { stroke-width: 5; }
+.teen-tally.lit, .teen-card.lit, .big-card.lit { border-radius: 6px; box-shadow: 0 0 0 3px #f1cd7e, 0 0 16px #f1cd7ecc; }
+.tally-pad { position: absolute; inset: 0; z-index: 12; background: #f6efe2cc; }
+.tally-pad-card { position: absolute; filter: drop-shadow(0 6px 14px #5a432d40); touch-action: none; }
+.tally-pad-card svg { display: block; width: 100%; height: 100%; cursor: crosshair; }
+.tally-pad .pad-done { position: absolute; margin: 0; }
+.teen-mat.pad-open > .piece, .teen-mat.pad-open > .double-frame { visibility: hidden; }
+.teen-badge { z-index: 6; }
+.teen-counter { position: absolute; border-radius: 12px; background: linear-gradient(180deg, #c99b68, #a97a4b); box-shadow: 0 3px 6px #5a432d40, inset 0 2px 0 #e7c79a; pointer-events: none; }
+.teen-counter[hidden] { display: none; }
+.choc-store .df-frame { background: linear-gradient(180deg, #6b4630, #563622); }
+.choc-store .df-frame .cell { background: #3e271a; border-color: #2c1b11; }
+.choc-store .df-frame .block { inset: 12%; border-radius: 50%; filter: none;
+  background: radial-gradient(circle at 35% 30%, #9a6a4a 0 12%, #6e4329 38%, #4a2a18 100%); box-shadow: 0 1px 2px #0006; }
+.teen-write-card svg { touch-action: none; cursor: crosshair; }
+.teen-face .tc-face, .teen-write-card .tc-face { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 1.5; }
+.teen-face .tc-ink .pencil, .teen-write-card .ink .pencil { stroke-width: 7; }
+.teen-write-card .faint path { stroke-width: 9; }
+.teen-stack { position: absolute; pointer-events: none; }
+.teens-write > .erase-button { position: absolute; margin: 0; }
+.teen-stack-card { position: absolute; top: 2px; width: 70%; height: calc(100% - 4px); border-radius: 4px; background: #fffdf6; box-shadow: 0 1px 3px #5a432d40, inset 0 0 0 1px #d8ccb6; }
+.teen-memory .num-card.teen-mem .num-front { background: none; }
+.teen-memory .num-card.teen-mem .num-front svg { width: 100%; height: 100%; }
+.teen-drawer-strip { position: absolute; z-index: 7; border-radius: 14px; background: #efe5d3e6; }
+.teen-drawer-strip[hidden] { display: none; }
+.ten-card-drawer { position: absolute; }
+.ten-card-drawer .big-card { cursor: default; }
+.teen-show { position: absolute; z-index: 8; border-radius: 14px; background: #fbf6ecf2; box-shadow: 0 4px 14px #5a432d33; animation: ring-in 420ms ease-out both; }
+.teen-show .big-card, .teen-show .num-card { position: absolute; }
+.teen-show .double-frame .df-frame { position: absolute; cursor: default; }
+.teen-order .teen-card { filter: drop-shadow(0 2px 3px #5a432d33); }
+.teen-order .teen-card.lifted { transform: translateY(-14%) scale(1.05); }
+.teen-faint { position: absolute; display: grid; place-items: center; font: 700 1rem/1 var(--round); color: #3f352955; pointer-events: none; animation: ring-in 420ms ease-out both; }
+
+/* --- Weeks 19 and 20: parts reused from earlier units (week19.js, week20.js) --- */
+.tally-war-card .tw-tallies path { fill: none; stroke: #3f3529; stroke-width: 5.5; stroke-linecap: round; }
+.tally-war-card .rc-front { box-shadow: 0 2px 5px #5a432d33; }
+.story-frames .story-bottom { pointer-events: none; }
+
+/* --- Dimes: coins with the dime, trading, sorting, the shop (dimes.js) --- */
+.coin-reference, .trade-row, .coin-line { position: absolute; }
+.coin-reference[hidden] { display: none; }
+.coin-reference .coin, .trade-row .coin, .coin-line .coin { position: absolute; }
+.dime-peek .coin-holder { pointer-events: auto; }
+.dime-peek > .coin { pointer-events: none; }
+.coin.merging { transition: left calc(600ms / var(--pace, 1)) ease-in-out, top calc(600ms / var(--pace, 1)) ease-in-out, opacity 600ms ease; opacity: 0.6; }
+.coin.arriving { animation: coin-arrive 420ms ease-out both; }
+@keyframes coin-arrive { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+.coin-line .coin, .trade-row .coin { transition: left 380ms ease, top 380ms ease; }
+.coin-line .coin.merging, .trade-row .coin.merging { transition: left 600ms ease-in-out, top 600ms ease-in-out, opacity 600ms ease; }
+.coin-value { position: absolute; transform: translateX(-50%); padding: 1px 6px; border-radius: 8px; white-space: nowrap; pointer-events: none;
+  background: #fffdf6; box-shadow: 0 1px 3px #5a432d33, inset 0 0 0 1px #d6c9b0; font: 700 var(--fs, 16px)/1.15 var(--round); color: #3f3529;
+  animation: ring-in 520ms ease-out both; }
+.big-dime { position: absolute; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; touch-action: manipulation; }
+.big-dime .dime-face, .big-dime svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.big-dime.flipping .dime-face { animation: dime-flip calc(360ms / var(--pace, 1)) ease-in-out; }
+@keyframes dime-flip { 50% { transform: scaleX(0.04); } }
+.beside-coin { position: absolute; }
+.dime-intro .sort-dish, .dime-intro[data-stage="sort"] .big-dime, .dime-intro[data-stage="sort"] .beside-coin { display: none; }
+.dime-intro[data-stage="sort"] .sort-dish { display: block; position: absolute; }
+.sort-dish svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sort-coin { z-index: 2; }
+.sort-coin.dragging { z-index: 30; }
+.dime-shop .coin { z-index: 2; transition: left 300ms ease, top 300ms ease, opacity 500ms ease; }
+.dime-shop .coin.dime, .dime-shop .coin.nickel { z-index: 3; }
+.dime-shop .coin.dragging, .dime-shop .coin.placing { transition: none; z-index: 30; }
+.dime-shop .coin.away { opacity: 0; pointer-events: none; }
+.dime-shop .shop-toy.bought { pointer-events: none; }
+.dime-shop .pay-mat { border-radius: 16px; background: linear-gradient(170deg, #9cae86, #7b9068); box-shadow: inset 0 2px 6px #2f3a2633, 0 1px 0 #fff6; }
+.dime-shop .paid-card { opacity: 0; transition: opacity 300ms ease; }
+.dime-shop .paid-card.shown { opacity: 1; }
+.peek-total { opacity: 0; transition: opacity 300ms ease; }
+.peek-total.shown { opacity: 1; }
+/* 10¢ is three characters: its badge widens to hold it. */
+.dime-chant .reveal-num, .dime-intro .reveal-num { width: auto; min-width: var(--size); padding: 0 6px; box-sizing: border-box; }
+
+/* --- Week 18: counting to 20 (count20.js, week18.js) --- */
+/* Piles on two mats (18.2b, 18.2c): the blocks slide calmly from one to the other. */
+.pile-mat .piece.block { transition: left 520ms ease, top 520ms ease, width 360ms ease, height 360ms ease, filter 300ms ease, transform 300ms ease; }
+.pile-mat .piece.block.dragging { transition: none; }
+/* Glued blocks (18.3b, 18.3c): a touch glows for half a second; nothing moves. */
+.glued-mat .block.glued { position: absolute; cursor: default; touch-action: none; transition: filter 160ms ease; }
+.glued-mat .block.touched { filter: drop-shadow(0 0 10px #f7d58f) drop-shadow(0 0 3px #f7d58f) brightness(1.06); }
+/* First to fifth (18.3a): a tap lifts a block a little. */
+.ordinal-row .block { position: absolute; cursor: pointer; transition: transform 240ms ease, filter 300ms ease; }
+.ordinal-row .block.raised { transform: translateY(-16%); filter: drop-shadow(0 10px 6px #5a432d40); }
+/* Counting out (18.4b, 18.4c): a source, a softly glowing target, and the things she drags. */
+.count-out .co-backdrop, .count-out .co-source, .count-out .co-target, .count-out .co-front { position: absolute; pointer-events: none; }
+.count-out .co-backdrop { z-index: 0; overflow: hidden; border-radius: 14px; }
+.count-out .co-backdrop > svg { display: block; width: 100%; height: 100%; }
+.count-out .co-wash { position: absolute; inset: 0; background: #fbf6ecb3; }
+.count-out .co-source { z-index: 1; }
+.count-out .co-target { z-index: 2; }
+.count-out .co-front { z-index: 60; }
+.count-out .co-source svg, .count-out .co-target svg, .count-out .co-front svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.count-out .co-target .glow { opacity: 0.5; animation: c20-glow 3.2s ease-in-out infinite; filter: blur(6px); }
+@keyframes c20-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.75; } }
+.count-out .co-thing { position: absolute; touch-action: none; transition: left 420ms ease, top 420ms ease, width 300ms ease, height 300ms ease, filter 300ms ease, transform 300ms ease, opacity 500ms ease; }
+.count-out .co-thing.dragging { transition: none; z-index: 90 !important; }
+.count-out .co-thing svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 2px #3b2a1c33); }
+.count-out .co-thing .as-target { display: none; }
+.count-out .co-thing.at-target .as-source { display: none; }
+.count-out .co-thing.at-target .as-target { display: block; }
+/* The panel's note (how many Count with me counted, the order, the place) stays one slim line. */
+.app:has(.scene.pile-mat, .scene.glued-mat, .scene.count-out) .round-note { padding: 3px 10px; line-height: 1.2; }
+/* The restaurant (18.4b): a wall, the counter, a glass jar of cookies and a plate. */
+.cookie-counter .cc-wall { position: absolute; inset: 0 0 38% 0; background: linear-gradient(#f4ecdd, #eadfca); }
+.cookie-counter .cc-counter { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; border-radius: 0; }
+.cookie-counter .co-thing.crumbling { opacity: 0; transform: scale(0.4) rotate(20deg); }
+.cookie-counter .crumbs { position: absolute; z-index: 61; pointer-events: none; transition: opacity 700ms ease; }
+.cookie-counter .crumbs svg { display: block; width: 100%; height: 100%; }
+.cookie-counter .crumbs.fade { opacity: 0; }
+
+/* --- Workbook pages 69 to 80 and Number examples (pagesU6.js, numex.js) --- */
+.sample-marks { fill: none; stroke: #6f7f62; stroke-width: 4; stroke-linecap: round; }
+.dashed-circle { fill: #fffdf6; stroke: #8f8474; stroke-width: 2.5; stroke-dasharray: 7 6; }
+.pencil.tap-fill { stroke-width: 16; }
+.page-double .bf-pile { position: absolute; }
+.page-ten-card > * { position: absolute; }
+.examples-wrap { position: absolute; inset: 0; }
+.examples-host { position: absolute; }
+.number-examples { position: absolute; z-index: 2; border-radius: 14px; background: #fffdf6; box-shadow: 0 2px 8px #5a432d26; border: 1px solid #d6c9b0; }
+.number-examples[hidden] { display: none; }
+.example-cell { position: absolute; }
+.example-cell svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.example-cell .pencil, .example-cell .erase-button { display: none; }

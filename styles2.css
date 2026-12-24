@@ -1,0 +1,29 @@
+/* K Math, Units 2 to 10: the styles for their parts. styles.css holds the shell and Unit 1. */
+
+/* --- Pattern blocks: a walnut tray that never runs out, and the mat --- */
+.pb-mat { position: absolute; border-radius: 18px; background: #fffdf6aa; box-shadow: inset 0 0 0 2px #d9cdb8; }
+.pb-tray { position: absolute; border-radius: 18px; background: linear-gradient(#8a5e40, #5c3b27); box-shadow: inset 0 2px 8px #2c1b1066; }
+.pb-source { position: absolute; touch-action: none; cursor: grab; }
+.pb-source svg, .pb-block svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px #3b2a1a40); }
+.pb-guide { position: absolute; pointer-events: none; overflow: visible; }
+.pb-block { position: absolute; touch-action: none; pointer-events: none; }
+.pb-block svg path { pointer-events: visiblePainted; cursor: grab; }
+.pb-block.dragging svg { filter: drop-shadow(0 6px 6px #3b2a1a55); }
+
+/* --- The Color action: a box of crayons on the practice half --- */
+.crayon-tray { display: flex; gap: 8px; justify-content: center; align-items: flex-end; padding: 4px 0 2px; flex-wrap: wrap; }
+.crayon { position: relative; width: 30px; height: 50px; border: 0; padding: 0; border-radius: 6px 6px 4px 4px; cursor: pointer;
+  background: linear-gradient(90deg, #0000 0 18%, #ffffff40 18% 30%, #0000 30%), var(--crayon, #888);
+  clip-path: polygon(30% 0, 70% 0, 100% 22%, 100% 100%, 0 100%, 0 22%); transition: transform 0.15s ease; touch-action: manipulation; }
+.crayon::after { content: ''; position: absolute; left: 0; right: 0; top: 38%; height: 18%; background: #fbf7ee55; }
+.crayon.picked { transform: translateY(-8px); }
+.crayon.pencil-choice { --crayon: #e9c77c; background: linear-gradient(#3a3632 0 16%, #e9c77c 16%); }
+.crayon.pencil-choice::after { background: #c9a35c66; }
+.pencil.crayon-line { stroke-width: 9; opacity: 0.72; }
+/* On a phone the crayons keep to one row, and the tray leaves room above for a picked crayon to lift
+   without covering the page. */
+@media (max-width: 480px), (max-height: 480px) {
+  .crayon-tray { flex-wrap: nowrap; gap: 5px; padding-top: 10px; }
+  .crayon { flex: 0 1 28px; min-width: 18px; height: 40px; }
+}
+.key-color { opacity: 0.24; stroke: none; }

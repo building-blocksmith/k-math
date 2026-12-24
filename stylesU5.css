@@ -1,0 +1,140 @@
+/* Unit 5 (Weeks 15 to 17): the pair amount picker, sign cards and the equation row, joining groups, the
+   helper ten-frame, Add without Numbers, the restaurant counter, equation pages, the crayon sheet, Addition War. */
+
+/* The pair picker in the panel: two rows of chips with a word between */
+#amount-chips.pair-chips { flex-direction: column; align-items: flex-start; row-gap: 6px; }
+.pair-row { position: relative; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-left: 42px; max-width: 100%; box-sizing: border-box; }
+.pair-join { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 36px; text-align: center; font-weight: 600; color: #6b6358; }
+
+/* Sign cards: landscape index cards; the sign is text on the card, as a number is */
+.num-card.sign-card { border-radius: 7%/9%; }
+.num-card.sign-card .num-front b { font-size: 44cqw; font-weight: 600; transform: translateY(-3%); }
+.blank-sign-card { position: absolute; z-index: 2; }
+.blank-sign-card svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.blank-sign-card .bsc-face { fill: #fffdf6; stroke: #d6c9b0; stroke-width: 1.5; filter: drop-shadow(0 3px 4px #5a432d26); }
+.blank-sign-card .bsc-rule { stroke: #d98f8f; stroke-opacity: 0.45; stroke-width: 1.4; }
+.blank-sign-card .written path { fill: none; stroke: #3f3529; stroke-width: 9; stroke-linecap: round; }
+.blank-sign-card[hidden] { display: none; }
+
+/* The equation row */
+.eq-slot { position: absolute; border-radius: 9px; border: 2px dashed #c4b496; background: #fbf6ec66; }
+.eq-slot.sign-slot { border-radius: 12px; }
+.eq-tray { position: absolute; border-radius: 14px; background: linear-gradient(#efe5d3, #e5d7bf); box-shadow: inset 0 2px 6px #5a432d22; }
+.eq-card { z-index: 3; touch-action: none; }
+.eq-card.tray-source { z-index: 2; }
+.eq-card.in-row { transition: left 260ms ease, top 260ms ease; }
+.eq-card.dragging { z-index: 20; transition: none; }
+.eq-card.fixed { pointer-events: none; }
+.eq-key { z-index: 6; pointer-events: none; }
+.eq-key .num-card { opacity: 0.38; filter: saturate(0.6); }
+.eq-key .num-card .num-front { background: #fffdf8; box-shadow: 0 0 0 2px #9ab487; }
+
+/* Joining groups */
+.join-mat { position: absolute; border-radius: 18px; background: linear-gradient(170deg, #efe4cf, #e4d5bb); box-shadow: inset 0 1px 0 #fff8, 0 2px 8px #5a432d1f; }
+.join-tray { position: absolute; border-radius: 16px; background: linear-gradient(#8a5e40, #5c3b27); box-shadow: inset 0 2px 8px #2c1b1066; }
+.join-tray.toy-shelf { background: linear-gradient(#d7b98d, #c39d6c); border-radius: 10px; box-shadow: 0 6px 0 #a47d4d, 0 9px 10px #5a432d33; }
+.join-gap { position: absolute; border-left: 2px dashed #c9b796; opacity: 0.55; pointer-events: none; }
+.join-gap[hidden] { display: none; }
+.join-piece { position: absolute; transition: left 380ms ease, top 380ms ease, width 260ms ease, height 260ms ease; touch-action: none; }
+.join-piece.dragging { transition: none; z-index: 20; }
+.join-piece.fixed { pointer-events: none; }
+.join-toy svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.reveal-ring.join-all { border-width: 4px; border-color: #b78a4e; }
+.reveal-num.join-total { z-index: 3; }
+
+/* The helper ten-frame with a pile of each color */
+.block-frame { position: absolute; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--cell, 40px) * 0.3); }
+.block-frame .ten-frame { position: relative; }
+.bf-pile { position: relative; flex: none; width: calc(var(--cell, 40px) * 1.3); height: calc(var(--cell, 40px) * 1.3); border: 0; padding: 0; border-radius: 12px;
+  background: linear-gradient(#8a5e40, #5c3b27); box-shadow: inset 0 2px 6px #2c1b1066; cursor: pointer; touch-action: manipulation; }
+.bf-pile .bf-stack { position: absolute; width: 52%; height: 52%; left: calc(14% + var(--i) * 10%); top: calc(30% - var(--i) * 10%); }
+
+/* 15.2b and 15.3b: hands that come together over the last card */
+.eq-hands .eq-hand { position: absolute; transition: left 900ms ease, top 900ms ease; }
+.eq-hand svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* 15.1b Add without Numbers */
+.add-scenes .add-table { fill: #efe4cf; stroke: #e0d0b2; stroke-width: 2; }
+.add-scenes .start-ghost { opacity: 0.42; pointer-events: none; }
+.add-scenes .ghost-paper { fill: #fffdf6; stroke: #d6c9b0; stroke-width: 3; }
+.add-scenes .supply-item, .add-scenes .pitcher { cursor: grab; }
+.add-scenes .carried { pointer-events: none; opacity: 0.92; }
+
+/* 15.4c The restaurant counter */
+.counter-top { position: absolute; border-radius: 14px; background: linear-gradient(#c7a172, #a8814f); box-shadow: inset 0 3px 0 #dcbf94, 0 3px 8px #5a432d33; }
+.customer-place { position: absolute; border-radius: 50%; border: 3px dashed #c9b796; background: #fbf6ec55; }
+.cracker-jar { position: absolute; z-index: 2; cursor: grab; touch-action: none; }
+.cracker-jar svg { display: block; width: 100%; height: 100%; }
+.serving-plate { position: absolute; z-index: 2; border-radius: 50%; background: radial-gradient(ellipse at 50% 45%, #fbfaf6 0 58%, #e8e6e0 60% 64%, #f6f4ef 66%);
+  box-shadow: 0 4px 10px #5a432d33, inset 0 0 0 2px #c9ccd2; transition: left 600ms ease, top 600ms ease; touch-action: none; cursor: grab; }
+.cracker { position: absolute; z-index: 4; touch-action: none; }
+.cracker svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Workbook equation boxes */
+.gray-trace path { fill: none; stroke: #c2bcb1; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.gray-box { fill: #fffdf6; }
+.key-drawing { opacity: 0.45; }
+.sample-card { fill: #fffdf6; stroke: #cdbfa6; stroke-width: 2.5; }
+.page-counters { position: relative; flex: none; margin: 4px auto 0; width: 100%; max-width: 760px; border-radius: 14px; background: #efe5d366; }
+.page-counters[hidden] { display: none; }
+.page-counters .double-frame { position: absolute; }
+
+/* The crayon sheet (16.2b, 16.3b) and the problem paper (16.4b, 17.1b) */
+.crayon-sheet, .problem-paper, .kept-drawing { position: absolute; }
+.crayon-sheet svg, .problem-paper svg, .kept-drawing svg { display: block; width: 100%; height: 100%; overflow: visible; touch-action: none; }
+.sheet-paper { fill: #fffdf6; stroke: #d6c9b0; stroke-width: 2; filter: drop-shadow(0 2px 4px #5a432d22); }
+.crayon-sheet .pencil, .kept-drawing .pencil { stroke-width: 8; }
+.crayon-sheet .pencil.crayon-line, .kept-drawing .pencil.crayon-line { stroke-width: 14; opacity: 0.8; }
+.problem-paper .pencil { stroke-width: 9; }
+.problem-paper .written path, .crayon-sheet .written path { fill: none; stroke: #3f3529; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.sheet-crayons { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0; }
+.sheet-crayons .crayon { flex: none; width: 34px; height: 44px; }
+.sheet-crayons .crayon.picked { transform: translateX(-8px); }
+.sheet-crayons .crayon-icon { width: 46px; height: 46px; border-radius: 50%; background: none; box-shadow: 0 1px 3px #5a432d33; }
+.sheet-crayons .crayon-icon::after { display: none; }
+.sheet-crayons .crayon-icon svg { display: block; width: 100%; height: 100%; }
+.sheet-crayons .crayon-icon.picked { transform: none; box-shadow: 0 0 0 4px #9ab487; }
+@media (max-width: 519px) { .sheet-crayons { gap: 4px; } .sheet-crayons .crayon { width: 26px; height: 32px; } .sheet-crayons .crayon-icon { width: 36px; height: 36px; } }
+.cookie-sheet .cookie-spot { cursor: pointer; }
+.cover-paper { position: absolute; z-index: 5; border-radius: 6px; background: repeating-linear-gradient(0deg, #fffdf6 0 26px, #eee6d6 26px 27px); box-shadow: 0 4px 10px #5a432d33, inset 0 0 0 1px #d6c9b0; touch-action: none; cursor: grab; }
+.cover-paper[hidden] { display: none; }
+.story-sheet:not(.cards-on) .eq-slot, .story-sheet:not(.cards-on) .eq-tray, .story-sheet:not(.cards-on) .eq-card { display: none; }
+.story-sheet.cards-on .sheet-strip { opacity: 0.25; }
+.model-frame { position: absolute; }
+
+/* 16.1a's spread cards, 16.1b's vase and 16.2a's coins */
+.spread-card { transition: transform 300ms ease; cursor: pointer; }
+.spread-card.current { box-shadow: 0 0 0 4px #9ab487, 0 4px 10px #5a432d33; }
+.vase-box { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.vase-box[hidden] { display: none; }
+.vase-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.coin-mat { position: absolute; border-radius: 22px; background: linear-gradient(170deg, #efe4cf, #e4d5bb); box-shadow: inset 0 1px 0 #fff8, 0 2px 8px #5a432d1f; }
+.hidden-coins .coin { transition: left 500ms ease, top 500ms ease; }
+.hidden-coins .closed-hand { transition: opacity 400ms ease, transform 400ms ease; }
+.hidden-coins .closed-hand[hidden] { display: none; }
+.hidden-coins.hiding .closed-hand { opacity: 1; pointer-events: auto; transform: none; }
+.hidden-coins.lifted .closed-hand { opacity: 0.15; transform: translate(30%, -40%) rotate(14deg); pointer-events: none; }
+
+/* Addition War */
+.add-war .ct-card { transition: left 380ms ease, top 380ms ease; }
+.war-equation { position: absolute; z-index: 6; display: flex; align-items: center; gap: 0.25em; padding: 0.1em 0.45em; border-radius: 10px;
+  background: #fffdf8ee; box-shadow: 0 0 0 2px #9ab487; font: 700 var(--size, 30px)/1.1 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; color: #3f3529; }
+.war-equation .ten-frame { position: relative; margin-left: 0.3em; }
+
+/* 17.3a Draw Tallies */
+.tally-cards .tally-card-face { fill: #fffdf6; stroke: #d6c9b0; stroke-width: 2; }
+.tally-cards .her-tally path { fill: none; stroke: var(--graphite, #5b5a60); stroke-width: 6; stroke-linecap: round; }
+.tally-cards .tally-faint { stroke: #9ab487; stroke-width: 7; opacity: 0.5; stroke-linecap: round; }
+
+/* 17.2b and Addition War: a turn's equation, over its frame or its cards. */
+.reveal-num.race-equation, .reveal-num.war-equation { width: auto; padding: 0 0.45em; translate: -50% 0; white-space: nowrap; font-size: calc(var(--size) * 0.56); border-radius: 12px; }
+
+/* 17.3a Draw Tallies: the stack, the turned card, her index card and her tally cards. */
+.draw-tallies .tally-back { fill: #93ab84; stroke: #fffaf0; stroke-width: 5; }
+.draw-tallies .tally-empty { fill: none; stroke: #cbbda3; stroke-width: 3; stroke-dasharray: 10 8; }
+.draw-tallies .tally-face, .draw-tallies .tally-index-card { fill: #fffdf6; stroke: #d9cdb6; stroke-width: 3; }
+.draw-tallies .stack-hit { cursor: pointer; }
+.draw-tallies .kept-card .pencil { stroke-width: 12; }
+
+/* Addition War's helper ten-frames sit between the piles. */
+.war-helper { z-index: 1; }

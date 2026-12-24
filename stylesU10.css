@@ -1,0 +1,184 @@
+/* Unit 10 and Week 32: calendars, month cards, charts, clocks, the look-back album and the review choosers. */
+
+/* The wall calendar */
+.cal-paper { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 2; filter: drop-shadow(0 3px 5px #5a432d26); }
+.cal-month { font: 700 64px var(--round); fill: #4a4038; }
+.cal-day-back { fill: #efe6d6; transition: fill 300ms ease; }
+.cal-day-name { font: 700 22px var(--round); fill: #5a5048; text-anchor: middle; }
+.cal-day.lit .cal-day-back, .cal-day.reading .cal-day-back { fill: #f3d98f; }
+.cal-day.reading .cal-day-name { fill: #3f3529; }
+.cal-box { fill: transparent; stroke: #cdbfa6; stroke-width: 2; }
+.cal-cell { cursor: pointer; }
+.cal-cell.empty .cal-box { fill: #f6f0e4; }
+.cal-cell.column-lit .cal-box { fill: #faefcc; }
+.cal-cell.week-lit .cal-box { fill: #e6efd8; }
+.cal-date { font: 700 40px var(--round); fill: #3f3529; }
+.cal-ring { fill: none; stroke: #c99a3a; stroke-width: 7; animation: ring-in 420ms ease-out both; }
+.cal-soft { fill: none; stroke: #9fb48c; stroke-width: 5; stroke-dasharray: 2 0; opacity: 0.85; }
+.marking .cal-cell { cursor: copy; }
+.marking .cal-paper { stroke: #c99a3a; stroke-width: 5; }
+.cal-picker-back { fill: #fffdf6; stroke: #b9ab92; stroke-width: 2.5; filter: drop-shadow(0 4px 8px #5a432d40); }
+.cal-pick-back { fill: #f6f0e4; stroke: #d8ccb6; stroke-width: 1.5; }
+.cal-pick { cursor: pointer; }
+.cal-sticker { pointer-events: none; }
+.cal-count-back { fill: #fffdf6; stroke: #c99a3a; stroke-width: 5; }
+.cal-count-n { font: 700 64px var(--round); fill: #3f3529; text-anchor: middle; }
+.sticky.peeled { transform: translate(38%, 30%) rotate(14deg) scale(0.7); opacity: 0.55; pointer-events: none; }
+
+/* The month cards */
+.mc-face { fill: #fffdf6; stroke: #cdbfa6; stroke-width: 2; filter: drop-shadow(0 2px 3px #5a432d33); }
+.mc-rule { stroke: #e3a6a6; stroke-width: 1.5; }
+.mc-name { font: 600 27px "Bradley Hand", "Segoe Print", "Comic Sans MS", var(--round); fill: #3a3f5a; text-anchor: middle; }
+.mc-back { display: none; }
+.mc-back rect { fill: #9fb48c; stroke: #6f8a5f; stroke-width: 2; }
+.mc-back path { stroke: #c7d6b6; stroke-width: 3; }
+.month-card.down .mc-back { display: inline; }
+.month-card.down { cursor: pointer; }
+.month-card.moving { transition: transform 360ms ease; }
+.mc-place { fill: #f2ebdd; stroke: #cdbfa6; stroke-width: 2; stroke-dasharray: 8 6; }
+.mc-ghost { font: 600 22px var(--round); fill: #8a7f6c; opacity: 0.6; text-anchor: middle; }
+
+/* 29.3a's ten-frames of blocks */
+.frame-cell { fill: #fffdf6; stroke: #8f877c; stroke-width: 2; }
+.frame-block { fill: url(#tk-maple); fill: #d9a55e; stroke: #a87b3a; stroke-width: 1.5; }
+.faint-key path, .key-number path { fill: none; }
+.faint-key path { stroke: #9fb48c; stroke-width: 9; stroke-linecap: round; opacity: 0.55; }
+
+/* Picture tiles, the times-of-day chart and the board */
+.pic-card { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 2.5; }
+.pic-tile.moving { transition: transform 320ms ease; }
+.dc-paper, .md-paper, .tp-sheet { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 2; filter: drop-shadow(0 3px 5px #5a432d26); }
+.dc-head { font: 700 34px var(--round); fill: #4a4038; text-anchor: middle; }
+.dc-rule { stroke: #d8ccb6; stroke-width: 2; }
+.dc-tray { fill: #efe6d6; stroke: #d8ccb6; stroke-width: 2; }
+.tb-back { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 3; transition: opacity 300ms ease, stroke 300ms ease; }
+.tb-word { font: 700 44px var(--round); fill: #4a4038; text-anchor: middle; }
+.tb-panel { cursor: pointer; transition: opacity 300ms ease; }
+.tb-panel.dim { opacity: 0.35; }
+.tb-panel.lit .tb-back { stroke: #c99a3a; stroke-width: 7; }
+
+/* My Day */
+.md-title { font: 700 52px var(--round); fill: #4a4038; text-anchor: middle; }
+.md-count { font: 600 22px var(--round); fill: #8a7f6c; text-anchor: end; }
+.md-band { stroke: #e3d9c6; stroke-width: 2; }
+.md-row.selected .md-band { stroke: #9fb48c; stroke-width: 4; }
+.md-row.hour-lit .md-time-back { fill: #f3d98f; }
+.md-row.swiping { opacity: 0.7; }
+.md-time-back { fill: #fffdf6; stroke: #e3d9c6; stroke-width: 1.5; }
+.md-time-faint { font: 600 40px var(--round); fill: #b9ae9b; text-anchor: middle; opacity: 0.7; }
+.md-written path, .tp-time path, .dc-written path, .cp-written path, .tp-written path { fill: none; stroke: #3f3529; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.md-pic-name { font: 600 26px var(--round); fill: #6d6457; }
+.md-tint { stroke: #b9ab92; stroke-width: 2; cursor: pointer; }
+.md-pop-back { fill: #fffdf6; stroke: #b9ab92; stroke-width: 2.5; filter: drop-shadow(0 6px 12px #5a432d40); }
+.md-chip rect { fill: #f6f0e4; stroke: #cdbfa6; stroke-width: 2; }
+.md-chip text { font: 700 24px var(--round); fill: #4a4038; text-anchor: middle; }
+.md-chip.on rect { fill: #e3eecf; stroke: #6f8a5f; stroke-width: 3; }
+.md-pop .pic-tile.on .pic-card { stroke: #6f8a5f; stroke-width: 5; }
+.part-lit path { stroke: #c9822a !important; }
+.tp-time .part-lit path { stroke: #c9822a; }
+
+/* Clocks */
+.dc-case { fill: #6b6156; }
+.dc-screen { fill: #2f3330; }
+.dc-on { fill: #f3efe2; }
+.dc-off { fill: #3c423e; }
+.parts-on .dc-on { fill: #8d9189; }
+.parts-on .part-lit .dc-on, .parts-on .dc-colon.part-lit circle { fill: #f6d27a; }
+.dc-colon circle { fill: #f3efe2; }
+.parts-on .dc-colon circle { fill: #8d9189; }
+.cf-rim { fill: #8a6a4a; }
+.cf-face { fill: #fffdf6; }
+.cf-tick { stroke: #8f877c; stroke-width: 2; }
+.cf-tick.hour { stroke: #4a4038; stroke-width: 4; }
+.cf-number { font-family: var(--round); font-weight: 700; fill: #3f3529; text-anchor: middle; transition: fill 300ms ease; }
+.cf-number.lit, .cf-number.checked { fill: #c9822a; }
+.clock-face .cf-number.lit { filter: var(--glow); }
+.cf-hand path:last-child { fill: #3f3529; }
+.cf-hand.minute path:last-child { fill: #55606a; }
+.cf-hand.named path:last-child { fill: #c9822a; }
+.cf-hub { fill: #3f3529; }
+.cf-name { font-family: var(--round); font-weight: 700; fill: #c9822a; text-anchor: middle; opacity: 0.8; }
+.clock-face.live .cf-hand { cursor: grab; }
+.cp-oclock { font: 700 44px var(--round); fill: #9fb48c; text-anchor: middle; }
+.cp-faint path { fill: none; stroke: #9fb48c; stroke-width: 9; stroke-linecap: round; opacity: 0.55; }
+.cp-ink .pencil, .cp-kept .pencil, .name-sheet .pencil { fill: none; }
+.place-clock { cursor: pointer; }
+.place-clock-ring { fill: transparent; stroke: none; }
+.place-clock.rung .place-clock-ring { stroke: #c99a3a; stroke-width: 7; }
+.cp-strip-back { fill: #efe6d6; }
+.cp-found.lit { filter: var(--glow); }
+
+/* Toothpicks */
+.tp-paper { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 2; }
+.tp-box { fill: none; stroke: #cdbfa6; stroke-width: 2; }
+.tp-slot { stroke: #e9e0cf; stroke-width: 8; stroke-linecap: round; }
+.tp-colon { fill: #3f3529; }
+.tp-wood { fill: #e8cf9a; stroke: #b9934a; stroke-width: 1.5; }
+.tp-tip { stroke: #c9a76a; stroke-width: 2.5; stroke-linecap: round; }
+.toothpick { cursor: grab; }
+.toothpick.moving { transition: transform 360ms ease; }
+
+/* Page 118's sand timer, tally and name sheet */
+.tally { stroke: #3f3529; stroke-width: 5; stroke-linecap: round; }
+.name-sheet { position: absolute; z-index: 3; }
+.name-sheet-svg { width: 100%; height: 100%; display: block; touch-action: none; }
+.name-paper { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 2; }
+.name-sheet .line-solid { stroke: #b9ab92; stroke-width: 2; }
+.name-sheet .line-dashed { stroke: #c9bda8; stroke-width: 1.6; stroke-dasharray: 8 6; }
+.name-word { fill: none; stroke: transparent; stroke-width: 5; }
+.name-word.lit { stroke: #c99a3a; }
+
+/* The look-back album */
+.look-back { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding-bottom: 4px; box-sizing: border-box; }
+.look-back > .child-row { position: static; flex: none; }
+.album-strip { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.album-strip .album-jump { white-space: nowrap; flex: none; width: auto; min-width: max-content; }
+.album-book { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.album-cover svg { width: min(70vmin, 420px); height: auto; }
+.album-holder { width: 100%; height: 100%; display: flex; justify-content: center; }
+.album-page { position: relative; height: 100%; max-width: 100%; aspect-ratio: 0.78; background: #fffdf6; border-radius: 12px;
+  box-shadow: 0 3px 10px #5a432d30; display: flex; flex-direction: column; padding: 10px 12px; box-sizing: border-box; }
+.album-page.not-built { justify-content: center; align-items: center; }
+.album-number { margin: 0; font: 600 14px var(--round); color: #8a7f6c; text-align: center; }
+.album-note { margin: 4px 0 0; font: 600 13px var(--round); color: #a08a6a; text-align: center; }
+.album-trace { width: 100%; height: auto; flex: none; }
+.album-sheet { width: 100%; flex: 1; min-height: 0; }
+.album-faint path { fill: none; stroke: #cfc5b3; stroke-width: 8; stroke-linecap: round; }
+.album-lines .line-solid, .album-sheet .line-solid { stroke: #b9ab92; stroke-width: 2; }
+.album-lines .line-dashed, .album-sheet .line-dashed { stroke: #c9bda8; stroke-width: 1.6; stroke-dasharray: 8 6; }
+.album-sheet .pencil { fill: none; }
+
+/* The review choosers */
+.review-chooser { overflow-y: auto; }
+.chooser { padding: 12px; }
+.chooser-group { margin: 10px 4px 6px; font: 700 16px var(--round); color: #6d6457; }
+.chooser-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+.chooser-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 132px; padding: 10px 6px;
+  border: 2px solid #d8ccb6; border-radius: 16px; background: #fffdf6; font: 600 15px var(--round); color: #4a4038; cursor: pointer; }
+.chooser-tile svg { width: 64px; height: 64px; }
+.chooser-id { font-size: 12px; color: #8a7f6c; }
+.chooser-tile.unbuilt { opacity: 0.4; }
+.chooser-tile.nudge { animation: wobble 380ms ease; }
+.chooser-dot { position: absolute; top: 8px; right: 8px; width: 10px; height: 10px; border-radius: 50%; background: #9fb48c; display: none; }
+.chooser-tile.done-today .chooser-dot { display: block; }
+.back-to-list { margin-bottom: 8px; }
+.wide-icon { width: clamp(180px, 40vmin, 340px) !important; }
+.chart-icon { width: clamp(180px, 40vmin, 320px) !important; }
+@media (max-width: 700px), (max-height: 500px) {
+  .chooser-tiles { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+  .chooser-tile { min-height: 108px; }
+  .chooser-tile svg { width: 48px; height: 48px; }
+}
+
+/* --- 29.1a: the pile of blocks and the Guess and Actual chart (week29.js) --- */
+.guess-pile > .scene.drawn { inset: auto; }
+.ga-paper { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 2; filter: drop-shadow(0 2px 3px #5a432d26); }
+.ga-now { fill: #f6e6bd; fill-opacity: 0.55; transition: y 320ms ease; }
+.ga-rules { fill: none; stroke: #b9ab92; stroke-width: 2; }
+.ga-head { font: 700 30px var(--round); fill: #5a5048; text-anchor: middle; }
+.guess-chart .wcard-face { fill: transparent; stroke: none; filter: none; }
+.guess-chart .wcard.focus .wcard-face { stroke: #9fb48c; stroke-width: 2.5; }
+@media (max-width: 520px) {
+  .guess-pile .erase-last .child-label { display: none; }
+  .guess-pile .erase-last { padding: 0 18px; }
+}

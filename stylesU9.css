@@ -1,0 +1,153 @@
+/* K Math, Unit 9 (Numbers to 100). Each section belongs to one engine or week of the unit's build. */
+
+/* Two views in one stage (Pile or Ten-frames, the mat or the chart): only one shows. */
+.scene.pair-pile > .scene[hidden], .scene.combos-26 > .scene[hidden], .scene.u9-views > .scene[hidden] { display: none; }
+
+/* --- The 100 Chart (chart100.js) --- */
+.chart100 { position: absolute; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.chart100 .chart-svg { display: block; width: 100%; height: 100%; }
+.ch-paper { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 2; }
+.ch-cell { fill: #fffdf6; transition: fill 260ms ease; }
+.ch-cell.lit { fill: #f8e3ad; }
+.ch-cell.now { fill: #f2c86a; }
+.ch-grid { fill: none; stroke: #b9ab92; stroke-width: 2.5; }
+.ch-edge { fill: none; stroke: #7d6f5a; stroke-width: 4; }
+.ch-nums path { fill: none; stroke: #3f3529; stroke-linecap: round; stroke-linejoin: round; }
+.ch-nums, .ch-rings, .ch-tints, .ch-grid, .ch-edge { pointer-events: none; }
+.ch-ring { fill: none; stroke: #d9a94a; stroke-width: 6; stroke-opacity: 0.75; animation: ring-in 420ms ease-out both; }
+.ch-tint { fill: #ecc96f; fill-opacity: 0.5; }
+.chart100.paused .ch-cell.now { fill: #f6d995; }
+.chart100 .chart-cover { position: absolute; z-index: 3; pointer-events: none; transition: opacity 360ms ease, transform 360ms ease; }
+.chart100 .chart-cover.lifted { opacity: 0; transform: translateY(-45%) scale(0.85); }
+.chart100 .chart-cover.dropping { animation: cover-drop 520ms ease-out both; }
+@keyframes cover-drop { from { opacity: 0; transform: translateY(-60%) scale(1.15); } to { opacity: 1; transform: none; } }
+.chart-scene .child-row, .count-pile .child-row { z-index: 4; }
+.count-icon.skip i:nth-child(1), .count-icon.skip i:nth-child(2) { background: #f4d488; box-shadow: 0 0 8px 2px #f6d68f; }
+
+/* --- Counting piles (countpile.js) --- */
+.count-pile .cp-mat { position: absolute; }
+.count-pile .cp-plate-mat { background: linear-gradient(#efe3cf, #e2d2b6); }
+.count-pile .cp-plate, .count-pile .cp-source { position: absolute; }
+.count-pile .cp-plate svg, .count-pile .cp-source svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.count-pile .cp-source { cursor: pointer; z-index: 3; filter: drop-shadow(0 4px 6px #5a432d33); }
+.count-pile .cp-source[hidden] { display: none; }
+.count-pile .cp-thing { position: absolute; transition: left 220ms ease, top 220ms ease; }
+.count-pile .cp-thing.dragging { transition: none; }
+.count-pile .cp-thing[hidden] { display: none; }
+.count-pile .cp-thing.arriving { animation: coin-arrive 480ms ease-out both; }
+.count-pile .cp-thing.leaving { opacity: 0; transition: opacity 520ms ease; pointer-events: none; }
+.count-pile .cp-badge { position: absolute; z-index: 70; pointer-events: none; width: var(--size); height: var(--size); display: grid; place-items: center;
+  border-radius: 14px; background: linear-gradient(160deg, #fffdf8, #f3ecdf); box-shadow: 0 2px 6px #5a432d40, inset 0 0 0 1px #d6c9b0;
+  font: 700 calc(var(--size) * 0.62)/1 var(--round); color: #3f3529; }
+.count-pile .cp-badge[hidden] { display: none; }
+
+/* --- Tens and some more (tens.js) --- */
+.tens-drawer { position: absolute; pointer-events: none; }
+.tens-drawer > .num-card, .tens-drawer > .big-card { pointer-events: auto; }
+.tens-drawer.locked .num-card, .tens-drawer.locked .big-card { cursor: default; }
+.tens-spot { pointer-events: none; }
+.tm-cards { position: absolute; border-radius: 14px; background: #efe5d3cc; }
+.tm-cards[hidden] { display: none; }
+.twenty-frames { position: absolute; inset: 0; pointer-events: none; }
+.twenty-frames .df-frame { position: absolute; pointer-events: auto; cursor: pointer; }
+.twenty-frames.locked .df-frame { cursor: default; }
+.twenty-mat .tm-mat { position: absolute; }
+.twenty-mat .small-chart, .u9-chart-side .small-chart { z-index: 2; }
+.order-cards { position: absolute; }
+.order-cards > * { position: absolute; }
+.order-cards .num-card.riding { z-index: 4; box-shadow: -2px 2px 5px #5a432d40; border-radius: 8%/5.7%; }
+.u9-shop .shop-shelf, .u9-shop .shop-counter { position: absolute; }
+.u9-shop .tm-cards { background: none; }
+.u9-shop .tm-cards.her-cards { background: #efe5d3cc; }
+.page-big-cards > * { position: absolute; }
+
+/* --- Bags of ten (bags.js) --- */
+.zip-bag { filter: drop-shadow(0 3px 4px #5a432d33); }
+.zip-bag svg { position: absolute; inset: 0; }
+.zip-bag .bag-body { fill: #eef4f6; fill-opacity: 0.55; stroke: #9bb0b8; stroke-width: 3; stroke-linejoin: round; }
+.zip-bag .zip { fill: #dfe8ec; stroke: #9bb0b8; stroke-width: 2.5; }
+.zip-bag .zip-teeth { stroke: #9bb0b8; stroke-width: 2; stroke-dasharray: 3 3; }
+.zip-bag .zip-pull { fill: #c9d6db; stroke: #8299a2; stroke-width: 2; transition: transform 300ms ease; }
+.zip-bag:not(.closed) .zip-pull { transform: translateX(-84px); }
+.zip-bag:not(.closed) .zip { fill: #f4f8f9; }
+.zip-bag .bag-shine { stroke: #fff; stroke-opacity: 0.7; stroke-width: 4; stroke-linecap: round; fill: none; }
+.zip-bag .bag-blocks { position: absolute; left: 17%; top: 44%; width: 66%; height: 50%; display: grid;
+  grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); gap: 4%; pointer-events: none; }
+.bag-block { background: url(maple-cube.png?v=1) center / contain no-repeat; }
+.bag-block.lit { filter: drop-shadow(0 0 4px #f7d58f) brightness(1.12); }
+.zip-bag.lit { filter: drop-shadow(0 0 12px #f7d58fdd) drop-shadow(0 0 4px #f7d58f); }
+.bag-fill .zip-bag, .read-50 .in-supply, .read-50 .on-mat { cursor: pointer; }
+.bag-fill .bf-mat, .bags-loose .bl-mat, .read-50 .r50-mat, .read-50 .r50-supply { position: absolute; }
+.read-50 .r50-supply { border-radius: 14px; background: #efe5d3aa; }
+.read-50 .r50-supply[hidden] { display: none; }
+.bag-fill .bf-block { transition: left 220ms ease, top 220ms ease; }
+.bag-fill .bf-block.dragging { transition: none; }
+.bag-badge { position: absolute; z-index: 70; pointer-events: none; width: var(--size); height: var(--size); display: grid; place-items: center;
+  border-radius: 14px; background: linear-gradient(160deg, #fffdf8, #f3ecdf); box-shadow: 0 2px 6px #5a432d40, inset 0 0 0 1px #d6c9b0;
+  font: 700 calc(var(--size) * 0.5)/1 var(--round); color: #3f3529; animation: ring-in 420ms ease-out both; }
+.bag-card { z-index: 3; }
+.big-order .big-card.lit { filter: drop-shadow(0 0 10px #f7d58fdd) drop-shadow(0 0 4px #f7d58f); }
+.big-order .order-spot, .read-50 .tens-spot { position: absolute; }
+
+/* --- Xs on paper (27.1b) --- */
+.x-paper .x-sheet { position: absolute; border-radius: 6px; box-shadow: 0 3px 10px #5a432d33; }
+.x-paper .x-svg { display: block; width: 100%; height: 100%; touch-action: none; }
+.x-paper .x-page { fill: #fffdf6; }
+.x-paper .pencil { stroke-width: 7; }
+.x-paper .x-mark.lit .pencil { stroke: #c8902c; }
+.x-paper .x-mark.now .pencil { stroke: #e0a53a; stroke-width: 10; }
+
+/* --- Supplies in TK Math's places (27.1c) --- */
+.u9-thing svg { display: block; width: 100%; height: 100%; }
+
+/* --- The tally strip (tallystrip.js) --- */
+.tally-strip { position: absolute; }
+.tally-strip .ts-svg { display: block; width: 100%; height: 100%; touch-action: none; }
+.ts-sheet { fill: #fffdf6; stroke: #d8ccb6; stroke-width: 2; }
+.ts-tape { fill: #f1e6c8; fill-opacity: 0.85; }
+.ts-wrap { fill: none; stroke: #d8ccb6; stroke-width: 3; stroke-dasharray: 8 6; }
+.ts-space { fill: none; stroke: #d8ccb6; stroke-width: 2; stroke-dasharray: 6 6; }
+.ts-label-box { fill: #fffdf6; stroke: #cbbd9f; stroke-width: 2; }
+.tally-strip .pencil { stroke-width: 6; }
+.ts-labels path { fill: none; stroke: #3f3529; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.ts-cover-sheet { fill: #e9dcc2; stroke: #c9b791; stroke-width: 2; transition: x 360ms ease, width 360ms ease; }
+.ts-glow { fill: #f8e3ad; fill-opacity: 0.55; }
+.ts-glow.now { fill: #f2c86a; fill-opacity: 0.6; }
+.ts-lit, .ts-labels, .ts-cover { pointer-events: none; }
+.strip-scene .tally-strip, .strip-chart .tally-strip { z-index: 1; }
+
+/* --- Week 28: the shape hunt's four ring colors (hunt.js kind 'all') --- */
+.reveal-ring.tone-2 { border-color: #7fa3c4; box-shadow: 0 0 0 4px #c4d6e655, 0 0 22px #9bb8d488, inset 0 0 18px #c4d6e655; }
+.reveal-ring.tone-3 { border-color: #c98a8a; box-shadow: 0 0 0 4px #e8c9c955, 0 0 22px #d4a3a388, inset 0 0 18px #e8c9c955; }
+
+/* --- The park path (28.1c) --- */
+.park-path .pp-holder { position: absolute; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 10px #5a432d26; }
+.park-path .pp-svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+.pp-grass { fill: #c9dcae; }
+.pp-route { fill: none; stroke: #e6d3ad; stroke-width: 58; stroke-linecap: round; }
+.pp-edge { fill: none; stroke: #d6bf92; stroke-width: 2; stroke-dasharray: 10 8; }
+.pp-print { fill: #8a6a4a; fill-opacity: 0.75; }
+.pp-trail.trail-1 .pp-print { fill: #4f7fa3; }
+.park-path.paused .pp-child { opacity: 0.75; }
+
+/* --- The pompom picture (28.2c) --- */
+.pompom-craft .pc-dish { position: absolute; cursor: pointer; z-index: 3; touch-action: none; }
+.pompom-craft .pc-dish svg { display: block; width: 100%; height: 100%; }
+.pompom-craft .pc-dish.empty { opacity: 0.55; }
+.pompom-craft .pc-pile { position: absolute; }
+.pompom-craft .pc-paper { position: absolute; box-shadow: 0 3px 10px #5a432d33; border-radius: 4px; }
+.pompom-craft .pc-svg { display: block; width: 100%; height: 100%; touch-action: none; }
+.pc-sheet { fill: #f1d9a8; }
+.pc-line { fill: none; stroke: #6b5a44; stroke-width: 5; stroke-linecap: round; }
+.pompom-craft .pencil { stroke-width: 7; }
+.pompom-craft .pc-pom { transition: left 220ms ease, top 220ms ease; }
+.pompom-craft .pc-pom.dragging { transition: none; }
+.pompom-craft .pc-pom.glued { pointer-events: none; transition: none; }
+.pompom-craft .pc-pom.arriving { animation: coin-arrive 420ms ease-out both; }
+.pc-glow { position: absolute; border-radius: 10px; background: #f8e3ad66; box-shadow: inset 0 0 0 3px #e9c36f99; pointer-events: none; }
+.pc-glow.now { background: #f2c86a77; }
+
+/* --- Penny pictures (28.4c) --- */
+.penny-picture .pp-dish { position: absolute; cursor: grab; touch-action: none; z-index: 3; }
+.penny-picture .pp-dish svg { display: block; width: 100%; height: 100%; }
+.penny-picture .pp-penny { pointer-events: none; }
